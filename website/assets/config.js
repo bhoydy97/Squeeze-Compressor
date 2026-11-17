@@ -21,8 +21,10 @@ window.LBAUDIO_CONFIG = {
     snap:    { payhipProduct: "MVxo4", price: "\u00a315" },
     orbit:   { payhipProduct: "WnV52", price: "\u00a315" },
     // Sold on their own, in no bundle. Each reads "Coming soon" until its Payhip code is in.
-    halation:   { payhipProduct: "", price: "" },   // multiband compressor; price to be decided
-    splinter:   { payhipProduct: "", price: "" },   // sampler; price to be decided
+    // "launch" is a launch price: shown (with the full price struck through) from now until the end of "until"
+    // (UK time), then the full price takes over by itself. Change the price in Payhip on the same day.
+    halation:   { payhipProduct: "", price: "\u00a320", launch: { price: "\u00a315", from: "2026-12-01", until: "2026-12-31" } },
+    splinter:   { payhipProduct: "", price: "\u00a325", launch: { price: "\u00a315", from: "2026-12-01", until: "2026-12-31" } },
     // Bundles. Their savings on the website are worked out from the prices above automatically.
     // "bundle" is the core 5 (its Payhip code stays the same).
     bundle:   { payhipProduct: "z0NFa", price: "\u00a360", includes: ["squeeze", "carve", "ember", "haze", "ceiling"] },

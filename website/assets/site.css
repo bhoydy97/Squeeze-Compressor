@@ -1146,3 +1146,8 @@ body.site.dark::before {
   .launch-panel::before, .launch-dot, .launch-float, .slab::before, .slab-sheen, .launch-scene { animation: none !important; }
   .launch-scene { transition: none; }
 }
+
+/* Launch prices: the full price struck through beside the launch price, and the line under the Buy button */
+[data-price] s.was { opacity: .55; font-weight: 500; margin-left: .15em; text-decoration-thickness: 1.5px; }
+.launch-note { margin: 14px 0 0; font-weight: 600; color: var(--accent, currentColor); }
+.launch-note[hidden] { display: none; }

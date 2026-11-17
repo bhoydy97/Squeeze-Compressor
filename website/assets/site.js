@@ -8,12 +8,46 @@
     products.squeeze = products.squeeze || { payhipProduct: cfg.payhipProduct, price: cfg.price };
   }
   function product(name) { return products[name || "squeeze"] || {}; }
+  function isLive(name) { return !!(product(name).payhipProduct || "").trim(); }
+
+  // A launch price runs until the end of its "until" day (UK time), then the full price shows by itself
+  function launchOn(p) {
+    var l = p.launch;
+    return !!(l && l.price && l.until && Date.now() <= Date.parse(l.until + "T23:59:59Z"));
+  }
+  function day(iso) {
+    return new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
+  }
 
   document.querySelectorAll("[data-price]").forEach(function (el) {
     var p = product(el.getAttribute("data-price"));
-    if (p.price) el.textContent = p.price;
-    else el.hidden = true;
+    if (!p.price) { el.hidden = true; return; }
+    el.hidden = false;                                   // (the Buy buttons below hide it again until it's on sale)
+    if (launchOn(p)) {                                   // "£15 £25", the full price struck through
+      el.textContent = p.launch.price + " ";
+      var was = document.createElement("s"); was.className = "was"; was.textContent = p.price;
+      el.appendChild(was);
+    } else el.textContent = p.price;
   });
+
+  // The launch line under a product's Buy button
+  document.querySelectorAll("[data-launch-note]").forEach(function (el) {
+    var name = el.getAttribute("data-launch-note"), p = product(name);
+    if (!launchOn(p)) { el.hidden = true; return; }
+    var then = p.launch.price + " launch price until " + day(p.launch.until) + ", then " + p.price + ".";
+    el.textContent = isLive(name) ? then : "Out " + day(p.launch.from) + ". " + then;
+    el.hidden = false;
+  });
+
+  // The homepage ad for the new two: "Out 1 December" until they're on sale, then "Out now"
+  (function () {
+    var kicker = document.querySelector("[data-launch-kicker]"), lede = document.querySelector("[data-launch-lede]");
+    if (!kicker && !lede) return;
+    var names = ["halation", "splinter"], h = product("halation"), live = names.some(isLive), on = names.every(function (n) { return launchOn(product(n)); });
+    if (kicker) kicker.textContent = live ? "Out now" : (h.launch ? "Out " + day(h.launch.from) : "Coming soon");
+    if (lede) lede.textContent = on ? (live ? "Two new plugins, " : "Two new plugins, ") + h.launch.price + " each until " + day(h.launch.until) + "."
+                                    : (live ? "Two new plugins, out now." : lede.textContent);
+  })();
 
   var anyLive = false;
   document.querySelectorAll("[data-buy]").forEach(function (a) {
