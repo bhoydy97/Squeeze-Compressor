@@ -1037,8 +1037,9 @@ body.site.dark::before {
 /* Splinter's own mint stays on its rack unit; the link beside it takes the homepage's sage, so two greens don't meet */
 .site.dark .rack-new .rack-head p a[href^="splinter"] { color: var(--acc-text); }
 
-/* The new plugins, side by side on a desktop like the core 5 and the FX 5, above the complete bundle */
-.rack-new-grid { margin-top: clamp(40px, 5vw, 64px); }
+/* The new plugins, side by side on a desktop like the core 5 and the FX 5, first in the rack, above them */
+.rack-new-grid { margin-top: 0; margin-bottom: clamp(40px, 5vw, 64px); }
+.rack-new-grid .rack-new { margin-top: 0; }
 .rack-new-grid .rack { max-width: none; }
 
 /* ---- Coming soon: one ad for Halation and Splinter, the plugins as 3D slabs ------------------------------------- */
